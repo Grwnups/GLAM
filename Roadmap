@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SPA: The Talent Discovery Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f4f5; }
+        .tab { transition: all 0.3s ease; }
+        .tab.active { border-bottom-color: #c2410c; color: #c2410c; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .chart-container { position: relative; width: 100%; max-width: 450px; margin: auto; height: 300px; max-height: 350px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; max-height: 400px; } }
+        .problem-card { transition: all 0.3s ease; }
+        .problem-card .solution { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+        .problem-card.open .solution { max-height: 500px; }
+        .problem-card.open .arrow { transform: rotate(180deg); }
+        .tool-tag { transition: all 0.2s ease; }
+        .tool-tag.active { background-color: #c2410c; color: white; }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-black text-slate-800 mb-2">The Talent Discovery Roadmap</h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">An interactive guide to unearthing your core talents, aligning with your purpose, and charting a path to mastery.</p>
+        </header>
+
+        <nav class="bg-white rounded-lg shadow-md mb-8 sticky top-4 z-10">
+            <div class="flex justify-center border-b border-slate-200">
+                <button data-tab="why" class="tab active text-sm md:text-base font-bold py-3 px-4 md:px-6 border-b-4 border-transparent">Why It Matters</button>
+                <button data-tab="process" class="tab text-sm md:text-base font-bold py-3 px-4 md:px-6 border-b-4 border-transparent">The Discovery Process</button>
+                <button data-tab="toolkit" class="tab text-sm md:text-base font-bold py-3 px-4 md:px-6 border-b-4 border-transparent">Your Interactive Toolkit</button>
+            </div>
+        </nav>
+
+        <main>
+            <div id="why" class="tab-content active">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-800">The Problems We Solve</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">This process is designed to address the fundamental challenges that prevent individuals from realizing their full potential. Click each challenge to reveal the solution.</p>
+                </div>
+                <div id="problemsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+            </div>
+
+            <div id="process" class="tab-content">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-800">The 3-Phase Discovery Process</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Talent discovery is a journey, not a destination. It unfolds across three interconnected phases that blend internal reflection with external validation and structured exploration.</p>
+                </div>
+
+                <div class="space-y-10">
+                    <div class="p-6 md:p-8 bg-white rounded-lg shadow-lg">
+                         <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Phase 1: Introspection – Looking Within</h3>
+                         <p class="text-center text-slate-600 mb-8 max-w-3xl mx-auto">The journey begins by analyzing your past experiences to identify patterns of engagement, energy, and natural aptitude. The goal is to find what truly energizes you and where you enter a "flow state."</p>
+                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                             <div class="text-center lg:text-left">
+                                 <h4 class="font-bold text-slate-700">Components of Introspection</h4>
+                                 <p class="text-sm text-slate-500 mt-1">A balanced approach involves reflecting on past successes, clarifying core values, and recognizing moments of "flow," a powerful indicator of innate talent.</p>
+                             </div>
+                              <div class="chart-container">
+                                <canvas id="introspectionChart"></canvas>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="p-6 md:p-8 bg-white rounded-lg shadow-lg">
+                         <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Phase 2: External Validation – Seeking Perspectives</h3>
+                         <p class="text-center text-slate-600 mb-8 max-w-3xl mx-auto">You don't always see yourself clearly. Gathering feedback from those who know you well provides an objective mirror, revealing strengths you may overlook or take for granted.</p>
+                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                             <div class="lg:order-2 text-center lg:text-left">
+                                  <h4 class="font-bold text-slate-700">The Value of Feedback</h4>
+                                 <p class="text-sm text-slate-500 mt-1">While all feedback is data, research shows that insights from peers you collaborate with daily have a higher predictive value for success than formal reviews alone.</p>
+                             </div>
+                              <div class="chart-container lg:order-1">
+                                <canvas id="feedbackChart"></canvas>
+                            </div>
+                         </div>
+                    </div>
+                     <div class="p-6 md:p-8 bg-white rounded-lg shadow-lg">
+                         <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">Phase 3: Structured Exploration – Creating a Capability Map</h3>
+                         <p class="text-center text-slate-600 mb-8 max-w-3xl mx-auto">Complement your insights with objective data from assessments and real-world testing. This dual approach provides the most comprehensive view of your potential.</p>
+                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                              <div class="text-center lg:text-left">
+                                  <h4 class="font-bold text-slate-700">Assessment Tool Coverage</h4>
+                                 <p class="text-sm text-slate-500 mt-1">Different tools measure distinct but related aspects of your profile. A holistic approach leverages multiple assessment types to create a full "capability map," revealing not just what you're good at, but how your personality shapes it.</p>
+                             </div>
+                              <div class="chart-container">
+                                <canvas id="explorationChart"></canvas>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="toolkit" class="tab-content">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-800">Your Interactive Toolkit</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Move from theory to practice with these tools designed to help you actively engage in the discovery process.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                     <h3 class="text-2xl font-bold text-slate-800 mb-4">Assessment Tools Explorer</h3>
+                     <p class="text-slate-600 mb-6">Use the filters to explore reputable assessment tools. Click on a tool's name to learn more and find a link to the assessment.</p>
+                     <div id="toolFilters" class="flex flex-wrap gap-2 mb-6">
+                     </div>
+                     <div id="toolsContainer" class="space-y-4">
+                     </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+    const appData = {
+        problems: [
+            { id: 1, challenge: "Undiscovered Potential & Feeling Stuck", situation: "A pervasive sense of unfulfillment, knowing you have untapped potential but lacking clarity on what your talents are.", solution: "Our process begins with **Step 1: Discovering Your Talent**, providing a clear methodology to pinpoint innate abilities, passions, and areas of natural excellence, giving you a renewed sense of direction." },
+            { id: 2, challenge: "Undeveloped Abilities & Stagnation", situation: "Struggling to move beyond raw ability, lacking a systematic approach to hone skills, leading to frustration and underutilized potential.", solution: "**Step 2: Developing Your Talent** provides the roadmap for growth. We guide you through intentional cultivation strategies, deliberate practice, and mentorship to transform abilities into refined skills." },
+            { id: 3, challenge: "Self-Doubt & Limiting Beliefs", situation: "Imposter syndrome, fear of failure, and other limiting mindsets prevent you from embracing your capabilities, sabotaging progress.", solution: "**Step 3: Develop the Mindset** directly tackles these psychological hurdles. We equip you with strategies to reframe beliefs and build resilient self-confidence, empowering you to overcome internal resistance." },
+            { id: 4, challenge: "Lack of Visibility & Impact", situation: "Struggling to effectively showcase your skills or articulate your value, leading to missed opportunities for recognition and advancement.", solution: "**Step 4: How to Shine Your Talent** focuses on strategic exposure. We provide actionable guidance on building portfolios, networking, and storytelling to ensure your talent is seen and valued." },
+            { id: 5, challenge: "Unmonetized or Unbranded Talent", situation: "The leap from having a talent to creating a sustainable income or influential brand seems daunting and lacks a clear strategy.", solution: "**Step 5: Turn Your Talent into a Brand** provides the framework for commercialization. We guide you in defining your value proposition, building a brand identity, and crafting a monetization strategy." },
+        ],
+        tools: [
+            { name: "Big Five Personality Test", measures: "Five broad dimensions of personality: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.", benefit: "Provides a robust description of personality differences, helping identify suitable work environments that align with your natural disposition.", type: "Personality", cost: "Free", url: "https://www.truity.com/test/big-five-personality-test" },
+            { name: "16 Personalities Test", measures: "Classifies into 16 personality types based on MBTI theory.", benefit: "Offers insights into communication style, decision-making, and interpersonal dynamics, with detailed career suggestions.", type: "Personality", cost: "Free", url: "https://www.16personalities.com/" },
+            { name: "Strengths Profile", measures: "Realised/Unrealised Strengths, Learned Behaviours, and Weaknesses.", benefit: "A unique model revealing what truly energizes you, moving beyond just what you're good at to what you love to do.", type: "Strengths", cost: "Paid", url: "https://www.strengthsprofile.com/" },
+            { name: "VIA Character Strengths Survey", measures: "24 core, universally valued character strengths like Gratitude, Teamwork, and Perspective.", benefit: "A scientifically validated free assessment. Applying these strengths is linked to increased confidence, happiness, and well-being.", type: "Strengths", cost: "Free", url: "https://www.viacharacter.org/survey/account/register" },
+            { name: "O*NET Interest Profiler", measures: "Enjoyment of specific work tasks to guide you toward broad work areas.", benefit: "Its detailed task-based approach helps pinpoint activities that resonate with your preferences and potential capabilities.", type: "Interests", cost: "Free", url: "https://www.mynextmove.org/explore/ip" },
+            { name: "Holland Code Career Test", measures: "Suitability with careers based on six occupational themes (RIASEC).", benefit: "Helps you understand which types of work environments and careers are most likely to fit your interests and aptitudes.", type: "Interests", cost: "Free", url: "https://www.truity.com/test/holland-code-career-test" }
+        ]
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const target = tab.getAttribute('data-tab');
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === target) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        const problemsContainer = document.getElementById('problemsContainer');
+        appData.problems.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'problem-card bg-white rounded-lg shadow-md p-6 cursor-pointer border border-transparent hover:border-slate-300';
+            card.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <h4 class="text-lg font-bold text-slate-800">${p.challenge}</h4>
+                    <span class="arrow text-2xl text-orange-800 transition-transform">&#x25BC;</span>
+                </div>
+                <p class="text-sm text-slate-600 mt-2">${p.situation}</p>
+                <div class="solution mt-4 pt-4 border-t border-slate-200 text-sm text-slate-600">
+                    <p>${p.solution.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-700">$1</strong>')}</p>
+                </div>`;
+            card.addEventListener('click', () => card.classList.toggle('open'));
+            problemsContainer.appendChild(card);
+        });
+
+        const toolsContainer = document.getElementById('toolsContainer');
+        const toolFiltersContainer = document.getElementById('toolFilters');
+        const toolTypes = ['All', ...new Set(appData.tools.map(t => t.type))];
+
+        const renderTools = (filter = 'All') => {
+            toolsContainer.innerHTML = '';
+            const filteredTools = filter === 'All' ? appData.tools : appData.tools.filter(t => t.type === filter);
+            
+            if(filteredTools.length === 0){
+                toolsContainer.innerHTML = `<p class="text-slate-500 text-center">No tools found for this category.</p>`;
+                return;
+            }
+
+            filteredTools.forEach(tool => {
+                const toolEl = document.createElement('div');
+                toolEl.className = 'border border-slate-200 rounded-lg p-4';
+                toolEl.innerHTML = `
+                    <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-lg text-orange-800 hover:underline">${tool.name}</a>
+                    <p class="text-sm text-slate-500 mt-1">${tool.measures}</p>
+                    <p class="text-sm text-slate-600 mt-2">${tool.benefit}</p>
+                    <div class="flex gap-2 mt-3">
+                         <span class="text-xs font-bold py-1 px-2 rounded-full bg-slate-200 text-slate-700">${tool.type}</span>
+                         <span class="text-xs font-bold py-1 px-2 rounded-full ${tool.cost === 'Free' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${tool.cost}</span>
+                    </div>
+                `;
+                toolsContainer.appendChild(toolEl);
+            });
+        };
+
+        toolTypes.forEach(type => {
+            const button = document.createElement('button');
+            button.className = 'tool-tag text-sm font-semibold py-1 px-3 rounded-full bg-white border border-slate-300 text-slate-600 hover:bg-slate-100';
+            button.textContent = type;
+            if (type === 'All') button.classList.add('active');
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tool-tag').forEach(t => t.classList.remove('active'));
+                button.classList.add('active');
+                renderTools(type);
+            });
+            toolFiltersContainer.appendChild(button);
+        });
+
+        renderTools();
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) return label.join(' ');
+            return label;
+        };
+
+        const sharedChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#334155', font: { family: "'Inter', sans-serif" } } },
+                tooltip: { callbacks: { title: tooltipTitleCallback } }
+            }
+        };
+
+        new Chart(document.getElementById('introspectionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Reflecting on Experiences', 'Identifying Core Values', 'Recognizing "Flow State"'],
+                datasets: [{ data: [45, 30, 25], backgroundColor: ['#38bdf8', '#fb923c', '#c2410c'], borderColor: '#fff', borderWidth: 4 }]
+            },
+            options: { ...sharedChartOptions, cutout: '60%' }
+        });
+
+        new Chart(document.getElementById('feedbackChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Peer Feedback', 'Mentor Guidance', 'Managerial Review'],
+                datasets: [{ label: 'Predictive Value', data: [90, 75, 65], backgroundColor: ['#fb923c', '#38bdf8', '#64748b'], borderRadius: 4, maxBarThickness: 35 }]
+            },
+            options: { ...sharedChartOptions, indexAxis: 'y', scales: { x: { beginAtZero: true }, y: { grid: { display: false } } }, plugins: { ...sharedChartOptions.plugins, legend: { display: false } } }
+        });
+
+        new Chart(document.getElementById('explorationChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Personality', 'Strengths', 'Values', 'Interests', 'Aptitudes'],
+                datasets: [{ label: 'Assessment Coverage', data: [8, 9, 7, 8, 6], backgroundColor: 'rgba(194, 65, 12, 0.2)', borderColor: '#c2410c', pointBackgroundColor: '#c2410c' }]
+            },
+            options: { ...sharedChartOptions, plugins: { ...sharedChartOptions.plugins, legend: { display: false } }, scales: { r: { suggestedMin: 0, suggestedMax: 10 } } }
+        });
+    });
+</script>
+
+</body>
+</html>
